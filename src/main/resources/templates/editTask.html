@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование задачи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .container_font{
+            background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container_overall{
+            width: 600px;
+            margin: 0 auto;
+
+            max-height: 800px;
+        }
+        .button-save{
+            margin-top: 20px;
+            max-width: 200px;
+        }
+        .btn-back {
+            margin-top: 10px;
+            padding: 5px 10px;
+            max-width: 200px;
+            background-color: #638fa5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+
+        }
+
+        .btn-back:hover {
+            background-color: #3f4c5a;
+        }
+    </style>
+</head>
+<body>
+<div class="container_font" >
+<div class="container_overall">
+    <h2 style="color: white">Редактировать задачу</h2>
+
+    <form th:action="@{/save}" th:object="${task}" method="post" class="card p-4">
+        <!-- Скрытое поле для ID задачи -->
+        <input type="hidden" th:field="*{id}">
+
+        <!-- Название задачи -->
+        <div class="mb-3">
+            <label for="name" class="form-label">Название</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+        </div>
+
+        <!-- Описание задачи -->
+        <div class="mb-3">
+            <label for="content" class="form-label">Описание</label>
+            <textarea class="form-control" id="content" th:field="*{content}" rows="3"></textarea>
+        </div>
+
+        <!-- Важность (выпадающий список) -->
+        <div class="mb-3">
+            <label for="importance" class="form-label">Важность</label>
+            <select class="form-select" id="importance" name="importanceId" required>
+                <option th:each="imp : ${importances}"
+                        th:value="${imp.id}"
+                        th:text="${imp.name}"
+                        th:selected="${imp.id == task.importance.id}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Статус (выпадающий список) -->
+        <div class="mb-3">
+            <label for="status" class="form-label">Статус</label>
+            <select class="form-select" id="status" name="statusId" required>
+                <option th:each="stat : ${statuses}"
+                        th:value="${stat.id}"
+                        th:text="${stat.name}"
+                        th:selected="${stat.id == task.status.id}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Альтернатива: показать как обычный текст -->
+        <div class="mb-3">
+            <label class="form-label">Автор</label>
+            <div class="form-control-plaintext" th:text="${task.author.username}"></div>
+            <input type="hidden" name="authorId" th:value="${task.author.id}">
+        </div>
+
+
+        <!-- Исполнитель (выпадающий список) -->
+        <div class="mb-3">
+            <label for="executor" class="form-label">Исполнитель</label>
+            <select class="form-select" id="executor" name="executorId" required>
+                <option th:each="user : ${users}"
+                        th:value="${user.id}"
+                        th:text="${user.username}"
+                        th:selected="${user.id == task.executor.id}">
+                </option>
+            </select>
+        </div>
+        <label for="deadline" class="form-label">Дэдлайн</label>
+        <input type="datetime-local"
+               class="form-control"
+               id="deadline"
+               name="deadline"
+               th:value="${formattedDeadline}"
+               min="${#temporals.format(T(java.time.LocalDateTime).now(), 'yyyy-MM-dd\'T\'HH:mm')}">
+
+
+
+
+        <!-- Кнопки действий -->
+<!--        <div class="d-flex gap-2">-->
+<!--            <button type="submit" class="button-save">Сохранить</button>-->
+<!--            <a th:href="@{/}" class="btn btn-secondary">Отмена</a>-->
+<!--        </div>-->
+        <button type="submit" class="btn-back">Сохранить</button>
+        <form th:action="@{/}" method="get" >
+            <button type="submit" class="btn-back">Отмена</button>
+        </form>
+
+    </form>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

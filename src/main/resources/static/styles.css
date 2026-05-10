@@ -1,0 +1,570 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.page-title{
+    padding-left: 20px;
+    margin-bottom: 20px;
+    color: white;
+    background-color: #416a6a;
+    border-radius: 50px;
+
+}
+
+/*html {*/
+/*    height: 100%;*/
+/*}*/
+
+/*body {*/
+/*    background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);*/
+/*    min-height: 100%;*/
+/*    margin: 0;*/
+/*    padding: 40px 20px;*/
+/*    font-family: Arial, sans-serif;*/
+/*    background-attachment: fixed; !* Фиксирует градиент при прокрутке *!*/
+/*}*/
+body {
+    background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+
+}
+
+/* Контейнер для карточек - ровно 2 колонки */
+.tasks-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две колонки одинаковой ширины */
+    gap: 24px;
+    max-width: 700px;
+    max-height: 700px;
+    margin: 0;
+}
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    opacity: 0.9;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 15px;
+    margin-bottom: 15px;
+    word-break: break-word;
+}
+
+/* Контейнер для важности и статуса */
+.card_top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.card__imst {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.card__imst.importance-high { background-color: #d3b178; }
+
+.card__imst.status-draft { background-color: #6cc66f; }
+
+
+.card_buttom {
+    padding: 20px;
+    background: white;
+    flex: 1;
+}
+
+
+.card-text {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-left: 15px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    word-break: break-word;
+    opacity: 1;
+}
+
+
+.card__people {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 80px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: #edf2f7;
+    color: #2d3748;
+}
+
+.card_buttom p:last-of-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+
+.card__date {
+    display: block;
+    align-items: center;
+    gap: 5px;
+    color: #718096;
+    font-size: 0.85rem;
+}
+.card__deadline {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 10px 10px;
+    width: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.deadline-normal {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    color: #000000;
+
+}
+
+.deadline-urgent {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    color: #e65100;
+
+
+}
+
+.deadline-overdue {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    color: #c62828;
+
+
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: -20%;
+    width: 100%;
+    height: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+
+}
+
+
+/* Контент модального окна */
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-height: 90vh;
+    overflow-y: auto;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.large-input {
+    width: 100%;
+    margin-top: 3px;
+    padding: 12px 15px;
+    font-size: 16px;
+    line-height: 1.5;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+}
+
+/* Кнопка закрытия */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+.button-for-creating-task{
+    background-color: rgba(222, 251, 251, 0.8);
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    color: #0e404e;
+    margin-bottom: 5px;
+}
+.button-for-creating-task:hover{
+    background-color: #91bfbf;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(16, 51, 62);
+}
+.time-table{
+    background-color: rgba(235, 243, 243, 0.8);
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    color: #1e4b5a;
+    margin-bottom: 5px;
+}
+
+
+/*кнопка выхода*/
+.logout-form {
+    display: inline-block;
+}
+
+.logout-btn {
+    background-color: #6ba3b5; /* Розовый цвет */
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.logout-btn:hover {
+    background-color: #226578; /* Более темный розовый при наведении */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(16, 51, 62);
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+}
+
+.small-btn {
+    display: inline-block;
+    background-color: #416a6a ;
+    color: white;
+    padding: 6px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.small-btn:hover {
+    background-color: #419bac;
+    transform: translateY(-1px);
+}
+
+.box-for-counts {
+    display: flex;
+    flex-direction: column; /* 🔥 КЛЮЧЕВОЕ ИЗМЕНЕНИЕ — теперь элементы друг под другом */
+    gap: 16px;              /* расстояние между счётчиками */
+    margin: 5px 0 15px 0;
+    align-items: center;    /* центрирует каждый счётчик по горизонтали */
+}
+
+.box-for-counts_me,
+.box-for-counts_from {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 8px;
+    min-width: 140px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box-for-counts_me {
+    background-color: #e6f7ff; /* светло-голубой */
+    border: 1px solid #b3e0ff;
+}
+
+.box-for-counts_from {
+    background-color: #f0e6f7; /* светло-сереневый (с лёгким фиолетовым оттенком) */
+    border: 1px solid #d7c7e8;
+}
+
+/* Контейнер для обоих блоков */
+.stats-container {
+    display: flex;
+    justify-content: start; /* центрирует оба блока по горизонтали */
+    align-items: flex-start; /* выравниваем по верхнему краю */
+    gap: 30px; /* отступ между блоками */
+    margin: 30px 0;
+    flex-wrap: wrap; /* на мобильных — переносит второй блок под первый */
+}
+.status_statistic {
+    /* Убираем position: fixed */
+    min-width: 200px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+    color: #555;
+    /* Убираем z-index — он не нужен */
+}
+
+
+/* Контейнер для всех колонок с горизонтальным скроллом */
+.tasks-board {
+    display: flex;
+    background-color: #8bacb9;
+    border: 1px solid #e7f1f1;
+    /*background-color: rgba(80, 149, 149, 0.85);*/
+    gap: 20px;
+    overflow-x: auto; /* Горизонтальный скролл */
+    overflow-y: visible;
+    padding: 20px 10px 20px 20px;
+    scroll-behavior: smooth; /* Плавная прокрутка */
+    max-width: 100%;
+
+}
+
+/* Кастомизация скроллбара */
+.tasks-board::-webkit-scrollbar {
+    height: 8px;
+}
+
+.tasks-board::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.tasks-board::-webkit-scrollbar-thumb {
+    background: #226578;
+    border-radius: 10px;
+}
+
+.tasks-board::-webkit-scrollbar-thumb:hover {
+    background: #1b5c6a;
+}
+
+/* Каждая колонка */
+.task-column {
+    flex: 0 0 320px; /* Фиксированная ширина колонки */
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    min-height: 500px;
+    max-height: 100vh;
+}
+
+/* Заголовок колонки */
+.column-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #226578;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #9cd8d8;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1;
+}
+
+/* Контейнер для карточек задач с вертикальным скроллом */
+.tasks-list {
+    flex: 1;
+    overflow-y: auto;
+    /*max-height: calc(70vh - 80px);*/
+    padding-right: 5px;
+}
+
+/* Кастомизация вертикального скроллбара */
+.tasks-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 10px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+    background: #9cd8d8;
+    border-radius: 10px;
+}
+
+/* Карточка задачи */
+.task-card-new {
+    background-color: #bbcad4;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card-new.task-completed {
+    background-color: rgba(234, 255, 200, 0.66);
+}
+.task-card-new.task-in-progress{
+    background-color: rgb(210, 241, 255);
+}
+.task-card-new.task-draft{
+    background-color: rgb(225, 225, 225);
+}
+.task-card-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-no-border {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    cursor: pointer;
+    font-size: 12px; /* или 0.875em */
+}
+/* кнопки */
+.btn-simple-green { background: rgba(255, 255, 255, 0.83); /* зелёный оттенок */
+    color: #020202; border: none;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.25rem;
+    cursor: pointer; line-height: 1; }
+
+/* Стили для полей задачи */
+.field-label {
+    font-weight: 600;
+    color: #226578;
+    display: inline-block;
+    min-width: 100px;
+    margin-right: 8px;
+}
+
+/* Или если хотите, чтобы подписи были блочными (с новой строки) */
+.field-label-block {
+    font-weight: 600;
+    color: #226578;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Стиль для карточки задачи */
+.task-card-new {
+    background-color: #ffffff;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.task-card-new strong {
+    display: block;
+    font-size: 18px;
+    color: #226578;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #9cd8d8;
+}
+
+.task-card-new p,
+.task-card-new div {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.large-textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;  /* Позволяет пользователю менять размер */
+}
+.btn-back {
+    margin-top: 10px;
+    padding: 5px 10px;
+    max-width: 200px;
+    background-color: #638fa5; /* Голубой цвет */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+
+}
+
+.btn-back:hover {
+    background-color: #3f4c5a;
+}
+
+.time-table_2 {
+    background-color: #c4e3e3;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #0d303a;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+}
+
+
+
+.red-circle {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: red;
+    border-radius: 50%;
+    margin-left: 8px;
+    vertical-align: middle;
+}

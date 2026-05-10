@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Календарь</title>
+    <style>
+        html *{
+            box-sizing: inherit;
+        }
+        body {
+            background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+            display: grid;
+            font-family: Helvetica, sans-serif;
+            font-size: 1.6rem;
+            min-height: 100vh;
+            place-content: center;
+
+        }
+        .calendar{
+            background-color: rgba(255, 255, 255, 0.83);
+            border-radius: 0.8rem;
+            box-shadow: 0 0.8rem 1.6rem rgba(35, 131, 157, 0.2);
+            padding: 3.2rem;
+        }
+        .calendar__header{
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+
+        }
+        .calendar__day-names{
+            border-bottom: 0.1rem solid #242727;
+            display: flex;
+            gap: 2.8rem;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem
+        }
+        .calendar__day-name{
+            aspect-ratio: 1;
+            Color: #828889;
+            text-align: center;
+            width: 2.4rem;
+        }
+        .calendar__day-numbers{
+            display: flex;
+            flex-direction: column;
+        }
+        .calendar__day-numbers-row{
+            display: flex;
+            gap: 2.8rem;
+            padding: 0.6rem;
+
+        }
+        .calendar__day-number{
+            align-content: center;
+            justify-content: center;
+            aspect-ratio: 1;
+            color: #000;
+            display: flex;
+            line-height: 1.4;
+            text-align: center;
+            width: 2.4rem;
+
+        }
+        .calendar__day-number-current{
+            background-color: #6ea6a6;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0.4rem #23839D;
+            color: #FFF;
+        }
+        .calendar__nav {
+            display: flex;
+            justify-content: end;
+            gap: 0.5rem;
+        }
+        .calendar__nav-btn {
+            background-color: #cbeaea;
+            border: none;
+            border-radius: 1.2rem;
+            color: #071010;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .calendar__nav-btn:hover {
+            background-color: #2b5d6a;
+        }
+        .back-button{
+            margin: 5px;
+            background-color: #cbeaea;
+            border: none;
+            border-radius: 1.2rem;
+            color: #071010;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            transition: background-color 0.3s, transform 0.1s;
+            max-width: 150px;
+        }
+        .task_item{
+            color: #0066cc;
+            position: absolute;
+            font-size: 10px;
+            max-width: 80px;
+        }
+        .calendar__day-number--has-tasks {
+            background-color: #fff9c4;
+        }
+        .calendar__day-tasks {
+            position: absolute;
+            font-size: 10px;
+            max-width: 80px;
+        }
+
+        .task-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background-color: #1d9f9f;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .task-badge:hover {
+            transform: scale(1.1);
+            background-color: #052229;
+        }
+
+        /* Модальное окно для задач */
+        .tasks-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .task-item-modal {
+            padding: 10px;
+            margin: 8px 0;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            border-left: 3px solid #226578;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #e4ebed;
+        }
+
+        .side-image {
+            position: absolute;
+            right: 0;           /* Прижимаем к правому краю */
+            bottom: 0;
+            width: 150px;
+            height: auto;
+            z-index: 10;        /* Поднимаем картинку выше */
+        }
+
+    </style>
+</head>
+<body>
+<div class="calendar">
+    <header class="calendar__header">
+        <div class="calendar__month">month</div>
+        <div class="calendar__year">year</div>
+    </header>
+    <div class="calendar__grid">
+        <div class="calendar__day-names">
+            <span class="calendar__day-name">Пн</span>
+            <span class="calendar__day-name">Вт</span>
+            <span class="calendar__day-name">Ср</span>
+            <span class="calendar__day-name">Чт</span>
+            <span class="calendar__day-name">Пт</span>
+            <span class="calendar__day-name">Сб</span>
+            <span class="calendar__day-name">Вс</span>
+        </div>
+        <div class="calendar__day-numbers"></div>
+        <div class="calendar__nav">
+            <button class="calendar__nav-btn calendar__nav-btn--prev">◀ Назад</button>
+            <button class="calendar__nav-btn calendar__nav-btn--next">Вперед ▶</button>
+        </div>
+
+    </div>
+</div>
+<button type="button" class="back-button" onclick="window.location.href = '/'">
+    Назад
+</button>
+<div class="tasks_list"></div>
+<div id="tasksDataContainer" th:data-tasks="${tasksJson}" style="display: none;"></div>
+<img src="images/котик_на_прозрачном.png" class="side-image" alt="Описание картинки">
+
+</body>
+
+<script>
+    // Получаем данные из data-атрибута
+    const container = document.getElementById('tasksDataContainer');
+    const tasksData = container.getAttribute('data-tasks');
+    let parsedTasks = [];
+
+    try {
+        console.log('Сырые данные:', tasksData);
+        if (tasksData && tasksData !== 'null' && tasksData !== 'undefined') {
+            parsedTasks = JSON.parse(tasksData);
+        } else {
+            parsedTasks = [];
+        }
+        console.log('Загружены задачи:', parsedTasks);
+    } catch (e) {
+        console.error('Ошибка парсинга JSON:', e);
+        console.log('Проблемные данные:', tasksData);
+        parsedTasks = [];
+    }
+
+
+    let fortasks = document.querySelector('.tasks_list');
+
+    let tasks_dict = {};
+
+    if (parsedTasks.length > 0) {
+        parsedTasks.forEach(task => {
+            let key = `${task.deadline} - ${task.name}`;
+            tasks_dict[key] = task;
+        });
+    }
+
+    console.log('Словарь задач:', tasks_dict);
+
+
+    const month = ["Январь", "Февраль", "Март", "Апрель",
+        "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = currentDate.getMonth();
+    const currentDay = currentDate.getDate();
+    let displayYear = currentYear;
+    let displayMonth = currentMonth;
+    function renderCalendar() {
+        document.querySelector('.calendar__day-numbers').innerHTML = '';
+    document.querySelector('.calendar__month').innerText = month[displayMonth];
+    document.querySelector('.calendar__year').innerText = displayYear;
+    //crating grid of days
+    let daysInMonth = new Date(displayYear,displayMonth+1,0).getDate(); //30-последний день предыдущего месяца
+    let week = document.createElement('div');
+    week.classList.add('calendar__day-numbers-row');
+
+    // Определяем, с какого дня недели начинается месяц (Пн = 1, Вс = 7)
+    let firstDayOfWeek = new Date(displayYear, displayMonth, 1).getDay();
+    // Преобразуем: если воскресенье (0) -> 7, иначе оставляем как есть
+    firstDayOfWeek = firstDayOfWeek === 0 ? 7 : firstDayOfWeek;
+    // ДОБАВЛЯЕМ ПУСТЫЕ ЯЧЕЙКИ В НАЧАЛО ПЕРВОЙ НЕДЕЛИ
+    for (let j = 1; j < firstDayOfWeek; j++) {
+        let emptyDay = document.createElement('span');
+        emptyDay.classList.add('calendar__day-number', 'calendar__day-number--empty');
+        emptyDay.innerText = '';  // Пустой текст
+        week.append(emptyDay);
+    }
+    for (let i = 1; i <= daysInMonth; i++){
+        let day = document.createElement('span');
+        day.classList.add('calendar__day-number');
+        day.innerText = i;
+        if (i == currentDay) {
+            day.classList.add('calendar__day-number-current')};
+        // Создаем контейнер для задач дня
+        let tasksContainer = document.createElement('div');
+        tasksContainer.classList.add('calendar__day-tasks');
+
+        // Форматируем дату для сравнения с задачами
+        let formattedDate = `${displayYear}-${String(displayMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+
+        // Ищем задачи на этот день
+        let dayTasks = [];
+        for (let key in tasks_dict) {
+            if (key.startsWith(formattedDate)) {
+                dayTasks.push(tasks_dict[key]);
+            }
+        }
+        // Добавляем названия задач к дню
+        /*if (dayTasks.length > 0) {
+            dayTasks.forEach(task => {
+                let taskItem = document.createElement('div');
+                taskItem.classList.add('task_item');
+                taskItem.innerText = task.name;
+                tasksContainer.appendChild(taskItem);
+            });
+            day.classList.add('calendar__day-number--has-tasks');
+        }
+
+        day.appendChild(tasksContainer);*/
+        // Если есть задачи - добавляем значок
+        if (dayTasks.length > 0) {
+            day.classList.add('calendar__day-number--has-tasks');
+
+            let badge = document.createElement('div');
+            badge.classList.add('task-badge');
+            badge.innerText = '📋'; // Показываем количество задач
+
+
+            // Добавляем обработчик клика на значок
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation(); // Чтобы не срабатывал клик на ячейке
+                showTasksModal(formattedDate, dayTasks);
+            });
+
+            day.appendChild(badge);
+        }
+        week.append(day);
+
+        if (new Date(displayYear, displayMonth, i-1).getDay() == 6 || i == daysInMonth){
+
+            document.querySelector('.calendar__day-numbers').append(week);
+
+            if (i !== daysInMonth) {
+                week = document.createElement('div');
+                week.classList.add('calendar__day-numbers-row');
+            }
+        }
+
+    }}
+    // Функция для перехода к следующему месяцу
+    function nextMonth() {
+        displayMonth ++;
+        if (displayMonth > 11) {
+            displayMonth = 0;
+            displayYear++;
+        }
+        renderCalendar();
+    }
+    // Функция для перехода к предыдущему месяцу
+    function prevMonth() {
+        displayMonth--;
+        if (displayMonth < 0) {
+            displayMonth = 11;
+            displayYear--;
+        }
+        renderCalendar();
+    }
+    // Функция показа модального окна с задачами
+    function showTasksModal(date, tasks) {
+        // Удаляем существующее модальное окно, если есть
+        let existingModal = document.querySelector('.tasks-modal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        // Создаем модальное окно
+        let modal = document.createElement('div');
+        modal.classList.add('tasks-modal');
+
+        let modalContent = document.createElement('div');
+        modalContent.classList.add('tasks-modal-content');
+
+        // Заголовок
+        let header = document.createElement('div');
+        header.classList.add('tasks-modal-header');
+
+        let title = document.createElement('h3');
+        title.innerText = `Задачи до ${date}`;
+        title.style.color = 'white';
+
+        let closeBtn = document.createElement('button');
+        closeBtn.classList.add('close-modal');
+        closeBtn.innerText = '×';
+        closeBtn.onclick = () => modal.remove();
+
+        header.appendChild(title);
+        header.appendChild(closeBtn);
+
+        // Список задач
+        let tasksList = document.createElement('div');
+        tasksList.classList.add('tasks-list-modal');
+
+        tasks.forEach(task => {
+            let taskItem = document.createElement('div');
+            taskItem.classList.add('task-item-modal');
+
+            let taskName = document.createElement('div');
+            taskName.style.fontWeight = 'bold';
+            taskName.innerText = task.name;
+
+            taskItem.appendChild(taskName);
+            tasksList.appendChild(taskItem);
+        });
+
+        modalContent.appendChild(header);
+        modalContent.appendChild(tasksList);
+        modal.appendChild(modalContent);
+
+        // Закрытие при клике вне модального окна
+        modal.onclick = (e) => {
+            if (e.target === modal) {
+                modal.remove();
+            }
+        };
+
+        document.body.appendChild(modal);
+        modal.style.display = 'flex';
+    }
+    // Добавляем обработчики на кнопки
+    document.querySelector('.calendar__nav-btn--prev').addEventListener('click', prevMonth);
+    document.querySelector('.calendar__nav-btn--next').addEventListener('click', nextMonth);
+    renderCalendar();
+</script>
+</html>

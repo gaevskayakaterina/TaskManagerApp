@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои задачи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+            padding: 20px;
+            background-size: cover;
+            background-repeat: no-repeat ;
+            background-attachment: fixed ;
+        }
+        .text_the_head{
+            color: white;
+        }
+        .tasks_for_me{
+            background-color: #d0e2ea;
+            padding: 10px;
+        }
+        .tasks_from_me{
+            background-color: #e3d5ef;
+            padding: 10px;
+        }
+        .card-body{
+            background-color: #cdd4e8;
+            max-height: 20%;
+            overflow: auto;
+        }
+        .button-to-get-back{
+            border: 2px solid white;
+            text-decoration: none;
+            padding: 5px;
+            color: white;
+            background-color: rgba(255, 255, 255, 0.34);
+        }
+        .button-to-get-back:hover{
+            border: 1px solid #124857;
+            background-color: rgba(255, 255, 255, 0.13);
+        }
+    </style>
+</head>
+<body class="p-4">
+
+<!-- Приветствие с именем пользователя -->
+<div class="text_the_head">
+    <h2 >Вот ваши задачи, <span th:text="${username}">Гость</span></h2>
+</div>
+
+<!-- ==================== ЗАДАЧИ МНЕ ==================== -->
+<div class="card mb-4">
+    <div class="tasks_for_me">
+        <h5 class="mb-0"> Задачи мне (назначенные)</h5>
+    </div>
+    <div class="card-body">
+        <div th:if="${tasksAssignedToMe.isEmpty()}">
+            <p class="text-muted">Нет задач, назначенных вам.</p>
+        </div>
+        <ul th:unless="${tasksAssignedToMe.isEmpty()}" class="list-group">
+            <li th:each="task : ${tasksAssignedToMe}" class="list-group-item">
+                <strong th:text="${task.name}">Задача</strong><br>
+                <strong th:text="${task.content}">содержание</strong><br>
+                <small class="text-muted">
+                    Статус: <span th:text="${task.status.name}">Статус</span> |
+                    Приоритет: <span th:text="${task.importance.name}">Приоритет</span> |
+                    Создал: <span th:text="${task.author.username}">Автор</span>
+                </small>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- ==================== ЗАДАЧИ ОТ МЕНЯ ==================== -->
+<div class="card mb-4">
+    <div class="tasks_from_me">
+        <h5 class="mb-0"> Задачи от меня (созданные)</h5>
+    </div>
+    <div class="card-body">
+        <div th:if="${tasksCreatedByMe.isEmpty()}">
+            <p class="text-muted">Вы не создали ни одной задачи.</p>
+        </div>
+        <ul th:unless="${tasksCreatedByMe.isEmpty()}" class="list-group">
+            <li th:each="task : ${tasksCreatedByMe}" class="list-group-item">
+                <strong th:text="${task.name}">Задача</strong><br>
+                <strong th:text="${task.content}">содержание</strong><br>
+                <small class="text-muted">
+                    Статус: <span th:text="${task.status.name}">Статус</span> |
+                    Приоритет: <span th:text="${task.importance.name}">Приоритет</span> |
+                    Исполнитель: <span th:text="${task.executor.username}">Исполнитель</span>
+                </small>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Кнопка возврата -->
+<div class="text-center">
+    <a href="/" class="button-to-get-back"> Вернуться на главную</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат работы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body{
+            background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+            background-attachment: fixed; /* Фиксируем фон (не прокручивается) */
+            background-size: cover;      /* Растягиваем на весь экран */
+
+        }
+        .result-button{
+            background-color: #c0dbe4;
+            border: none;
+            border-radius: 4px;
+            padding: 5px;
+            color: #09242e;
+        }
+        .result-button:hover{
+            background-color: #468080;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Тень при наведении */
+            transition: box-shadow 0.3s ease; /* Плавное появление тени */
+        }
+        .cancel-button{
+            text-decoration: none;
+            color: #0d303a;
+            padding: 5px;
+        }
+        .cancel-button:hover{
+            border: 1px solid white;
+            color: #111212;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Тень при наведении */
+            transition: box-shadow 0.3s ease; /* Плавное появление тени */
+
+        }
+        .result-task-title{
+            color: #ebf1f6;
+            border: 2px solid #e1e7f1;
+            background-color: rgba(70, 136, 136, 0.6);
+            border-radius: 5px;
+        }
+        .result-task-description {
+            max-width: 70%;
+            max-height: 30%;
+            overflow: auto;
+            color: #e7f2f4;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="task-header mb-4">
+        <h2 class="result-task-title">Результат для задачи <span th:text="${task.name}">Название</span></h2>
+        <p class="result-task-description">
+            <span th:text="${task.content}">Описание</span>
+        </p>
+    </div>
+
+
+    <form th:action="@{/result/{id}(id=${task.id})}" method="post">
+        <div class="mb-3">
+            <label for="resultText" class="form-label">Результат:</label>
+            <textarea class="form-control" id="resultText" name="resultText"
+                      rows="10" required th:text="${task.result}">Текст результата...</textarea>
+        </div>
+        <button type="submit" class="result-button">Сохранить</button>
+        <a th:href="@{/}" class="cancel-button">Отмена</a>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

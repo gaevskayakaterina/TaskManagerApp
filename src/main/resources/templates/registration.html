@@ -1,0 +1,157 @@
+<!--<!DOCTYPE html>-->
+<!--<!DOCTYPE html>-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Spring Security Example </title>-->
+<!--</head>-->
+<!--<body>-->
+<!--Add new user-->
+<!--<form th:action="@{/registration}" method="post">-->
+<!--    <div><label> User Name : <input type="text" name="username"/> </label></div>-->
+<!--    <div><label> Password: <input type="password" name="password"/> </label></div>-->
+<!--    <div><input type="submit" value="Sign In"/></div>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-left: 22%;
+            background: linear-gradient(135deg, #98bfbf 0%, #d0c6da 100%);
+            min-height: 100vh; }
+        .message { color: #72b8b8; width: 70%; background: #75a7b3; padding: 10px; border-radius: 4px; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 70%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<h2>Создайте новый аккаунт</h2>
+
+<!-- Сообщение об ошибке (если есть) -->
+<div th:if="${message}" class="message" th:text="${message}"></div>
+
+<form th:object="${user}" method="post" th:action="@{/registration}">
+    <div>
+        <label for="username">Имя пользователя *</label>
+        <input type="text" id="username" th:field="*{username}" required />
+    </div>
+
+    <div>
+        <label for="email">Email *</label>
+        <input type="email" id="email" th:field="*{email}" required />
+    </div>
+
+    <div>
+        <label for="full_name">ФИО *</label>
+        <input type="text" id="full_name" th:field="*{full_name}" />
+    </div>
+
+    <div>
+        <label for="department">Должность *</label>
+        <input type="text" id="department" th:field="*{department}" />
+    </div>
+
+    <div>
+        <label for="password">Пароль *</label>
+        <input type="password" id="password" th:field="*{password}" required />
+    </div>
+
+    <button type="submit">Заригестрироваться</button>
+</form>
+
+<p style="margin-top: 20px;">
+    Уже есть аккаунт? <a href="/login">Войдите здесь</a>
+</p>
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml"-->
+<!--      xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Registration</title>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <style>-->
+<!--        body { font-family: Arial, sans-serif; margin: 40px; }-->
+<!--        form { max-width: 400px; }-->
+<!--        div { margin-bottom: 15px; }-->
+<!--        label { display: block; margin-bottom: 5px; font-weight: bold; }-->
+<!--        input[type="text"], input[type="password"] {-->
+<!--            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;-->
+<!--        }-->
+<!--        input[type="submit"] {-->
+<!--            background-color: #007BFF; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;-->
+<!--        }-->
+<!--        input[type="submit"]:hover { background-color: #0056b3; }-->
+<!--        .error { color: red; font-size: 0.9em; }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>Register New User</h2>-->
+
+<!--<div th:if="${message}" th:text="${message}" class="error"></div>-->
+
+<!--<form th:action="@{/registration}" method="post">-->
+<!--    <div>-->
+<!--        <label for="username">Username *</label>-->
+<!--        <input type="text" id="username" name="username" th:value="${user.username}" required />-->
+<!--        <div th:if="${#fields.hasErrors('username')}" th:errors="*{user.username}" class="error"></div>-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label for="password">Password *</label>-->
+<!--        <input type="password" id="password" name="password" required />-->
+<!--        <div th:if="${#fields.hasErrors('password')}" th:errors="*{user.password}" class="error"></div>-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label for="email">Email *</label>-->
+<!--        <input type="text" id="email" name="email" th:value="${user.email}" required />-->
+<!--        <div th:if="${#fields.hasErrors('email')}" th:errors="*{user.email}" class="error"></div>-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label for="full_name">Full Name</label>-->
+<!--        <input type="text" id="full_name" name="full_name" th:value="${user.full_name}" />-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label for="department">Department</label>-->
+<!--        <input type="text" id="department" name="department" th:value="${user.department}" />-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <input type="submit" value="Register" />-->
+<!--    </div>-->
+<!--</form>-->
+
+<!--<p><a href="/login">Already have an account? Log in</a></p>-->
+<!--</body>-->
+<!--</html>-->
+

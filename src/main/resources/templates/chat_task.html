@@ -1,0 +1,171 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--привееет тут типа должен быть чат но...-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Chat: ' + ${task.name}">Task Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #509595 0%, #b9abc6 100%);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .chat-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            height: 60vh;
+            overflow-y: auto;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            max-width: 70%;
+        }
+        .user-message {
+            background-color: #e3f2fd;
+            margin-left: auto;
+            text-align: right;
+        }
+        .other-message {
+            background-color: #f1f1f1;
+            margin-right: auto;
+        }
+        .message-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #226578;
+        }
+        .message-content {
+            word-wrap: break-word;
+        }
+        .message-form {
+            margin-top: 20px;
+            display: flex;
+        }
+        #messageInput {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #caf1ef;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #226578;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #5499b8;
+        }
+        .task-info {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #f5f6f8;
+        }
+        .btn-back {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #638fa5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+
+        }
+
+        .btn-back:hover {
+            background-color: #3f4c5a;
+        }
+        .file-upload {
+            margin-top: 8px;
+        }
+
+
+    </style>
+</head>
+<body>
+<div class="task-info">
+    <h1 th:text="${task.name}">Название задачи</h1>
+    <p th:text="'Статус: ' + ${task.status}">Статус задачи</p>
+</div>
+
+<div class="chat-container" id="chatContainer">
+    <div th:each="message : ${messages}"
+         th:class="${message.author.id == currentUserId} ? 'message user-message' : 'message other-message'">
+        <div class="message-header" th:text="${message.author.username}">Пользователь</div>
+        <div class="message-content" th:text="${message.content}">Содержание</div>
+        <div class="message-time" th:text="${#temporals.format(message.sentAt, 'HH:mm')}">12:00</div>
+
+
+        <div th:if="${not #lists.isEmpty(message.fileAttachments)}" class="file-attachments">
+            <ul>
+                <li th:each="file : ${message.fileAttachments}" class="file-item">
+                    <a
+                            th:href="@{'/chat_task/file/' + ${file.storedName}}"
+                            th:text="${file.originalName}"
+                            download="${file.storedName}">
+                    </a>
+                    <span th:text="'(' + ${#numbers.formatInteger(file.size, 0, 'COMMA')} + ' байт)'"></span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+
+
+<form th:action="@{'/chat_task/' + ${task.id} + '/messages'}"
+      method="post" class="message-form">
+    <input type="hidden" name="authorId" th:value="${currentUserId}">
+    <input type="text" id="messageInput" name="content" placeholder="Пишите сюда..." autocomplete="off" required>
+    <button type="submit">Отправить</button>
+</form>
+
+
+<form th:action="@{'/chat_task/' + ${task.id} + '/messages/upload'}" method="post" enctype="multipart/form-data" class="file-upload">
+    <input type="hidden" name="authorId" th:value="${currentUserId}">
+    <input class="file_button" type="file" name="file" accept="*" required>
+    <button type="submit">Прикрепить файл</button>
+
+</form>
+
+
+
+<button type="button" class="btn-back" onclick="window.location.href = '/'">
+    Назад
+</button>
+
+
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatContainer = document.getElementById('chatContainer');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+</script>
+</body>
+</html>
